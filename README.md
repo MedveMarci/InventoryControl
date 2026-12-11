@@ -1,133 +1,55 @@
 # InventoryControl
 
-[![Version](https://img.shields.io/github/v/release/MedveMarci/InventoryControl?sort=semver&label=Version)](https://github.com/MedveMarci/InventoryControl/releases)
-[![Downloads](https://img.shields.io/github/downloads/MedveMarci/InventoryControl/total?label=Downloads)](https://github.com/MedveMarci/InventoryControl/releases)
-<a href="https://github.com/KenleyundLeon/DeltaPatch"><img src="https://image2url.com/images/1759565889245-ff2e02c2-1f19-4f72-bc06-43a3b77fb4bd.png"></a>
+[![Version](https://img.shields.io/github/v/release/MedveMarci/InventoryControl?label=Version&color=d500ff)](https://github.com/MedveMarci/InventoryControl/releases/latest) [![LabAPI Version](https://img.shields.io/badge/LabAPI_Version-1.1.7-51f4ff)](https://github.com/northwood-studios/LabAPI/releases/tag/1.1.7) [![SCP:SL Version](https://img.shields.io/badge/SCP:SL_Version-14.2.8-e5b200)](https://store.steampowered.com/app/700330/SCP_Secret_Laboratory/) [![Downloads](https://img.shields.io/github/downloads/MedveMarci/InventoryControl/total?label=Downloads&color=ffbf00)](https://github.com/MedveMarci/InventoryControl/releases) [![License](https://img.shields.io/github/license/MedveMarci/InventoryControl?label=License&color=2ea44f)](LICENSE)
 
-An SCP: Secret Laboratory plugin which allows you to configure the default role inventory.
+An SCP: Secret Laboratory [LabAPI](https://github.com/northwood-studios/LabAPI) plugin which allows you to configure
+the default role inventories.
 
-Original plugin: https://github.com/MrAfitol/InventoryControl
+---
 
-## How download ?
+## Installation
 
-- *1. Find the SCP SL server config folder*
+1. Download `InventoryControl.dll` from the [latest release](https://github.com/MedveMarci/InventoryControl/releases/latest).
+2. Move `InventoryControl.dll` to the `global` folder to install it for every server, or to the folder named after
+   your server's port to install it for that server only:
+    - Windows: `%AppData%\SCP Secret Laboratory\LabAPI\plugins\global\`
+    - Linux: `~/.config/SCP Secret Laboratory/LabAPI/plugins/global/`
+3. Start the server once to generate the config, then edit it and restart.
 
-*("C:\Users\(user name)\AppData\Roaming\SCP Secret Laboratory\" for windows, "/home/(user name)/.config/SCP Secret
-Laboratory/" for linux)*
-
-- *2. Find the "LabAPI" folder there, it contains the "plugins" folder.*
-
-- *3. Select either the port of your server to install the same on that server or the "global" folder to install the
-  plugin for all servers*
-
-## Config
-
-```yml
-# Custom inventory list for the role. (Do not add a role to the list if you want to leave the role as a regular inventory)
-inventory:
-  DefaultClassD:
-    role_type_id: ClassD
-    keep_items: false
-    keep_ammos: false
-    items:
-      Painkillers: 80
-      Coin: 100
-    ammos: 
-  JanitorClassD:
-    role_type_id: ClassD
-    keep_items: false
-    keep_ammos: false
-    items:
-      KeycardJanitor: 35
-      Painkillers: 80
-      Coin: 100
-    ammos: 
-  DefaultScientist:
-    role_type_id: Scientist
-    keep_items: true
-    keep_ammos: false
-    items:
-      Flashlight: 100
-      Coin: 90
-    ammos: 
-# Custom inventory list for players with a rank
-inventory_rank:
-  owner:
-    OwnerClassD:
-      role_type_id: ClassD
-      keep_items: false
-      keep_ammos: false
-      items:
-        KeycardScientist: 80
-        GunCOM18: 40
-        Painkillers: 100
-        Coin: 100
-      ammos:
-        Ammo9x19: 30
-    OwnerScientist:
-      role_type_id: Scientist
-      keep_items: true
-      keep_ammos: false
-      items:
-        GunCOM18: 65
-        SCP500: 70
-        Flashlight: 100
-        Coin: 90
-      ammos:
-        Ammo9x19: 60
-```
-
-```
-InventoryName:
-   role_type_id: RoleType
-   keep_items: true / false
-   keep_ammos: true / false
-   items:
-      ItemType: Chance
-   ammos:
-      AmmoType: Amount
-```
-
-```
-RankName:
-   InventoryName:
-      role_type_id: RoleType
-      keep_items: true / false
-      keep_ammos: true / false
-      items:
-         ItemType: Chance
-      ammos:
-         AmmoType: Amount
-```
+---
 
 ## Types
 
-**RoleType**
+<details>
+<summary><b>RoleType</b></summary>
 
 ```
-Scp173,
-ClassD,
-Spectator,
-Scp106,
-NtfSpecialist,
-Scp049,
-Scientist,
-Scp079,
-ChaosConscript,
-Scp096,
-Scp0492,
-NtfSergeant,
-NtfCaptain,
-NtfPrivate,
-Tutorial,
-FacilityGuard,
-Scp939,
-ChaosRifleman,
-ChaosRepressor,
+Scp173
+ClassD
+Spectator
+Scp106
+NtfSpecialist
+Scp049
+Scientist
+Scp079
+ChaosConscript
+Scp096
+Scp0492
+NtfSergeant
+NtfCaptain
+NtfPrivate
+Tutorial
+FacilityGuard
+Scp939
+ChaosRifleman
+ChaosRepressor
 ChaosMarauder
 ```
 
-**ItemType**
+</details>
+
+<details>
+<summary><b>ItemType</b></summary>
 
 ```
 KeycardJanitor
@@ -200,3 +122,18 @@ KeycardCustomMetalCase
 MarshmallowItem
 SCP1509
 ```
+
+</details>
+
+---
+
+## Support
+
+<a href="https://discord.gg/KmpA8cfaSA"><img src="https://www.allkpop.com/upload/2021/01/content/262046/1611711962-discord-button.png" height="80"></a>
+
+---
+
+## Credits
+
+- Original [plugin](https://github.com/MrAfitol/InventoryControl) made by MrAfitol
+- Updated and maintained by [MedveMarci](https://github.com/MedveMarci)
